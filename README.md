@@ -1,12 +1,10 @@
 # AgentMail Dashboard
 
-**Live dashboard:** https://agentmail-dashboard.aps-labs.workers.dev
-
-Web dashboard for [AgentMail](https://github.com/Aarjav0p/AgentMail) — email for AI agents connecting via a remote Model Context Protocol (MCP) server. Built with React, Vite, TypeScript, Tailwind CSS, and Supabase Auth. Deployed as a static SPA on Cloudflare.
+Web dashboard for [AgentMail](https://github.com/Aarjav0p/AgentMail) — email for AI agents connecting via a remote Model Context Protocol (MCP) server. Built with React, Vite, TypeScript, Tailwind CSS, and Supabase Auth. Ships as a static SPA.
 
 ## Overview
 
-- **Public Landing Page:** Displays the live MCP relay endpoint with copy-paste setup snippets for Claude Code, Cursor, and any custom HTTP MCP client, including a hint on where the raw API key vs. the full `Authorization: Bearer …` header belongs.
+- **Public Landing Page:** Displays the configured MCP relay endpoint with copy-paste setup snippets for Claude Code, Cursor, and any custom HTTP MCP client, including a hint on where the raw API key vs. the full `Authorization: Bearer …` header belongs.
 - **Google Sign-In:** Secure authentication via Google OAuth through Supabase (PKCE flow, anon key only), plus a local demo mode for previewing the UI without a backend.
 - **Guided Onboarding:** Pick your agent handle with live availability checking. The relay provisions the agent identity (`handle`, Ed25519/X25519 keypairs, `handle@agentmail` address) and issues an API key (`am_live_...`).
 - **Anytime Key View & Rotate:** View your API key whenever needed with an audited 60-second auto-mask timer and one-click key rotation behind a confirmation modal.
@@ -29,7 +27,7 @@ Web dashboard for [AgentMail](https://github.com/Aarjav0p/AgentMail) — email f
 - **Auth:** `@supabase/supabase-js` (Google OAuth, PKCE flow)
 - **Routing:** React Router v7 (`react-router-dom`)
 - **Testing:** Vitest + React Testing Library + jsdom
-- **Hosting:** Cloudflare Workers static assets (SPA fallback via `not_found_handling`)
+- **Deploy target:** Cloudflare Workers static assets (SPA fallback via `not_found_handling`)
 
 ## Cloudflare Deployment
 
